@@ -3,38 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bunk's Place: Saranac Lake history, photos and stories</title>
-<meta name="description" content="Bunk's Place is the restored archive of Saranac Lake history, photos, obituaries and newspaper columns.">
+<title>Bunk's Place: choose the classic or new site</title>
+<meta name="description" content="Bunk's Place, the Saranac Lake archive. Visit Bunk's original site or the new searchable archive.">
+<script>
+(function () {
+  var KEY = 'bunksStyle';
+  var params = new URLSearchParams(location.search);
+  if (location.hash.indexOf('#/') === 0) { location.replace('new/' + location.hash); return; }
+  if (params.has('choose')) return;
+  try {
+    var pick = localStorage.getItem(KEY);
+    if (pick === 'classic' || pick === 'new') location.replace(pick + '/');
+  } catch (e) {}
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%232F4A3A%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23EDF0EC%22 font-family=%22Georgia%22%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%232F4A3A%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23EDF0EC%22 font-family=%22Georgia%22%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chooser.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="wrap mast-row">
-    <a class="brand" href="#/">Bunk's Place</a>
-    <p class="tag">Saranac Lake, in pictures and print</p>
+<main class="wrap">
+  <h1>Bunk's Place</h1>
+  <p class="lede">Saranac Lake history, photos and stories. Choose how you would like to see it. We will remember your pick on this device, and both versions have a link to switch.</p>
+  <div class="choices">
+    <section class="choice" aria-labelledby="c-new">
+      <a class="shot" href="new/" data-style="new" tabindex="-1" aria-hidden="true"><img src="thumbs/new.jpg" alt="" width="640" height="400"></a>
+      <h2 id="c-new">New Bunk's Place <span>(searchable archive)</span></h2>
+      <p>Search every name and keyword across all 2,612 obituaries, 610 newspaper columns and the restored chapters and photos. Works well on phones.</p>
+      <p><a class="btn" href="new/" data-style="new">Open the new site</a></p>
+    </section>
+    <section class="choice" aria-labelledby="c-classic">
+      <a class="shot" href="classic/" data-style="classic" tabindex="-1" aria-hidden="true"><img src="thumbs/classic.jpg" alt="" width="640" height="400"></a>
+      <h2 id="c-classic">Classic Bunk's Place <span>(the original site)</span></h2>
+      <p>Bunk's own pages as they stood in 2021, loon call and all. It has no search, it is hard to read on a phone, and some photos and old links from that copy are missing.</p>
+      <p><a class="btn btn-quiet" href="classic/" data-style="classic">Open the classic site</a></p>
+    </section>
   </div>
-  <nav class="wrap nav" aria-label="Main">
-    <a href="#/archive">Archive</a>
-    <a href="#/obituaries">Obituaries</a>
-    <a href="#/columns">Columns</a>
-    <a href="#/heroes">Hometown heroes</a>
-    <a href="#/community">Community</a>
-    <a href="#/search">Search</a>
-  </nav>
-</header>
-<main id="main" class="wrap" tabindex="-1"><p class="loading">Loading the archive…</p></main>
-<footer class="foot">
-  <div class="wrap foot-row">
-    <p>Bunk's Place keeps the Saranac Lake archive Bunk started online. Member sign-in, the guestbook and the shop are coming back soon.</p>
-    <p><a id="support-link" href="https://ko-fi.com/plinymiller" rel="noreferrer">Support the archive</a></p>
-  </div>
-</footer>
-<script src="config.js"></script>
-<script src="app.js" type="module"></script>
+  <p class="advice">Looking for a person or a column? Start with the new site. Want to see Bunk's Place the way he built it? Pick the classic site.</p>
+</main>
+<script>
+document.querySelectorAll('[data-style]').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('bunksStyle', a.dataset.style); } catch (e) {} });
+});
+</script>
 </body>
 </html>
